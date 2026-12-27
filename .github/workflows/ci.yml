@@ -1,0 +1,34 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Harness rerun byte-identical
+        run: |
+          E=evidence/2026-12-27-amendments
+          python3 $E/harness/model.py /tmp/harness.json > /tmp/harness.log
+          cmp /tmp/harness.json $E/logs/harness.json
+          cmp /tmp/harness.log $E/logs/harness.log
+          grep -q "passed 58/58" /tmp/harness.log
+          grep -q "2607ce6d396bda56d8befff90e3cae509a83646909e9b447314362b37797a481" /tmp/harness.log
+      - name: Manifest
+        run: cd evidence/2026-12-27-amendments && sha256sum -c MANIFEST.sha256
+      - name: Upstream pin
+        run: |
+          git init /tmp/upstream && cd /tmp/upstream
+          git remote add origin https://github.com/postfiatorg/postfiatd.git
+          git fetch --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
+          git checkout FETCH_HEAD
+          cd "$GITHUB_WORKSPACE"
+          evidence/2026-12-27-amendments/scripts/verify-upstream-pin.sh /tmp/upstream
+      - name: Clean clone rerun
+        run: |
+          git clone . /tmp/clean-clone
+          cd /tmp/clean-clone
+          E=evidence/2026-12-27-amendments
+          python3 $E/harness/model.py /tmp/clone.json > /tmp/clone.log
+          cmp /tmp/clone.json $E/logs/harness.json
+          cmp /tmp/clone.log $E/logs/harness.log
+          cd $E && sha256sum -c MANIFEST.sha256
