@@ -22,7 +22,7 @@ jobs:
           git fetch --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
           git checkout FETCH_HEAD
           cd "$GITHUB_WORKSPACE"
-          evidence/2026-12-27-amendments/scripts/verify-upstream-pin.sh /tmp/upstream
+          bash evidence/2026-12-27-amendments/scripts/verify-upstream-pin.sh /tmp/upstream
       - name: Clean clone rerun
         run: |
           git clone . /tmp/clean-clone
