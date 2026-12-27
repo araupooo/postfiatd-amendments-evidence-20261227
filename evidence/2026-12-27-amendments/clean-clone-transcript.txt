@@ -1,0 +1,21 @@
+Clean-clone rerun (2026-12-27)
+==============================
+$ git clone <pack> /tmp/amend-clone1
+$ cd /tmp/amend-clone1
+$ python3 evidence/2026-12-27-amendments/harness/model.py /tmp/amend-clone.json > /tmp/amend-clone.log
+harness exit: 0
+passed 58/58
+digest sha256 2607ce6d396bda56d8befff90e3cae509a83646909e9b447314362b37797a481
+$ cmp /tmp/amend-clone.json evidence/2026-12-27-amendments/logs/harness.json
+(no differences: byte-identical)
+$ cmp /tmp/amend-clone.log evidence/2026-12-27-amendments/logs/harness.log
+(no differences: byte-identical)
+$ cd evidence/2026-12-27-amendments && sha256sum -c MANIFEST.sha256
+REPORT.md: OK
+INDEX.md: OK
+harness/model.py: OK
+logs/harness.json: OK
+logs/harness.log: OK
+scripts/verify-upstream-pin.sh: OK
+clean-clone-transcript.txt: OK
+manifest exit: 0
