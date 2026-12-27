@@ -1,0 +1,713 @@
+{
+  "digest_sha256": "2607ce6d396bda56d8befff90e3cae509a83646909e9b447314362b37797a481",
+  "executes_postfiatd": false,
+  "harness": "amendment-voting synthetic model",
+  "passed": 58,
+  "results": [
+    {
+      "actual": 27,
+      "description": "pre-fix threshold 35 trusted",
+      "expected": 27,
+      "id": "thr01",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "description": "pre-fix threshold 0 clamps to 1",
+      "expected": 1,
+      "id": "thr03",
+      "pass": true
+    },
+    {
+      "actual": 23,
+      "description": "post-fix threshold 35",
+      "expected": 23,
+      "id": "thr04",
+      "pass": true
+    },
+    {
+      "actual": 67,
+      "description": "post-fix threshold 100",
+      "expected": 67,
+      "id": "thr05",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "description": "pre-fix equal threshold passes",
+      "expected": true,
+      "id": "pas01",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "description": "post-fix equal threshold fails (strict >)",
+      "expected": false,
+      "id": "pas03",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "description": "post-fix threshold+1 passes",
+      "expected": true,
+      "id": "pas04",
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        1
+      ],
+      "description": "post-fix single validator exception >=",
+      "expected": [
+        true,
+        1
+      ],
+      "id": "pas05",
+      "pass": true
+    },
+    {
+      "actual": [
+        false,
+        true
+      ],
+      "description": "post-fix 67/100 fails, 68 passes",
+      "expected": [
+        false,
+        true
+      ],
+      "id": "pas07",
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        "down"
+      ],
+      "description": "veto up -> down true",
+      "expected": [
+        true,
+        "down"
+      ],
+      "id": "vet01",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "description": "veto already down false",
+      "expected": false,
+      "id": "vet02",
+      "pass": true
+    },
+    {
+      "actual": [
+        false,
+        "obsolete"
+      ],
+      "description": "veto obsolete false, unchanged",
+      "expected": [
+        false,
+        "obsolete"
+      ],
+      "id": "vet03",
+      "pass": true
+    },
+    {
+      "actual": [
+        false,
+        "down",
+        false
+      ],
+      "description": "veto unknown false, creates down unsupported",
+      "expected": [
+        false,
+        "down",
+        false
+      ],
+      "id": "vet04",
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        "up"
+      ],
+      "description": "unveto down -> up true",
+      "expected": [
+        true,
+        "up"
+      ],
+      "id": "vet05",
+      "pass": true
+    },
+    {
+      "actual": [
+        false,
+        false
+      ],
+      "description": "unveto unknown false, no entry",
+      "expected": [
+        false,
+        false
+      ],
+      "id": "vet07",
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        true,
+        false
+      ],
+      "description": "enable supported true, no unsupported flag",
+      "expected": [
+        true,
+        true,
+        false
+      ],
+      "id": "ena01",
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        false
+      ],
+      "description": "enable twice second false",
+      "expected": [
+        true,
+        false
+      ],
+      "id": "ena02",
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        true,
+        false
+      ],
+      "description": "enable unknown sets unsupportedEnabled",
+      "expected": [
+        true,
+        true,
+        false
+      ],
+      "id": "ena03",
+      "pass": true
+    },
+    {
+      "actual": [
+        "a",
+        "d"
+      ],
+      "description": "validation lists supported up not enabled, sorted",
+      "expected": [
+        "a",
+        "d"
+      ],
+      "id": "val01",
+      "pass": true
+    },
+    {
+      "actual": [
+        "d"
+      ],
+      "description": "validation excludes already enabled",
+      "expected": [
+        "d"
+      ],
+      "id": "val02",
+      "pass": true
+    },
+    {
+      "actual": [
+        "d"
+      ],
+      "description": "vetoed supported excluded from validation",
+      "expected": [
+        "d"
+      ],
+      "id": "val04",
+      "pass": true
+    },
+    {
+      "actual": {
+        "a": 65536
+      },
+      "description": "validator majority, no ledger majority, up -> tfGotMajority",
+      "expected": {
+        "a": 65536
+      },
+      "id": "vot01",
+      "pass": true
+    },
+    {
+      "actual": {},
+      "description": "got-majority suppressed when local vote down",
+      "expected": {},
+      "id": "vot02",
+      "pass": true
+    },
+    {
+      "actual": {
+        "a": 131072
+      },
+      "description": "ledger majority, validators below -> tfLostMajority",
+      "expected": {
+        "a": 131072
+      },
+      "id": "vot03",
+      "pass": true
+    },
+    {
+      "actual": {
+        "b": 131072
+      },
+      "description": "lost-majority even when local vote down",
+      "expected": {
+        "b": 131072
+      },
+      "id": "vot04",
+      "pass": true
+    },
+    {
+      "actual": {
+        "a": 0
+      },
+      "description": "majority held full majorityTime -> enable action 0",
+      "expected": {
+        "a": 0
+      },
+      "id": "vot05",
+      "pass": true
+    },
+    {
+      "actual": {},
+      "description": "majority held one second short -> no action",
+      "expected": {},
+      "id": "vot06",
+      "pass": true
+    },
+    {
+      "actual": {},
+      "description": "held but local vote down -> no enable",
+      "expected": {},
+      "id": "vot07",
+      "pass": true
+    },
+    {
+      "actual": {},
+      "description": "already enabled skipped entirely",
+      "expected": {},
+      "id": "vot08",
+      "pass": true
+    },
+    {
+      "actual": {},
+      "description": "holding majority waiting -> no action",
+      "expected": {},
+      "id": "vot09",
+      "pass": true
+    },
+    {
+      "actual": {
+        "a": 131072
+      },
+      "description": "lost-majority takes precedence over held-time enable",
+      "expected": {
+        "a": 131072
+      },
+      "id": "vot11",
+      "pass": true
+    },
+    {
+      "actual": {
+        "a": 65536
+      },
+      "description": "pre-fix threshold drives got-majority at 27/35",
+      "expected": {
+        "a": 65536
+      },
+      "id": "vot12",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "description": "same 256-block no update needed",
+      "expected": false,
+      "id": "nvl01",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "description": "crossing 256 boundary needs update",
+      "expected": true,
+      "id": "nvl02",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "description": "512->513 crossing",
+      "expected": true,
+      "id": "nvl04",
+      "pass": true
+    },
+    {
+      "actual": 1210100,
+      "description": "unsupported majority sets firstUnsupportedExpected +2wk",
+      "expected": 1210100,
+      "id": "dvl01",
+      "pass": true
+    },
+    {
+      "actual": 1210100,
+      "description": "earliest unsupported majority wins",
+      "expected": 1210100,
+      "id": "dvl02",
+      "pass": true
+    },
+    {
+      "actual": [
+        null,
+        true,
+        null
+      ],
+      "description": "enabled in validated ledger enables + majority entry skipped",
+      "expected": [
+        null,
+        true,
+        null
+      ],
+      "id": "dvl04",
+      "pass": true
+    },
+    {
+      "actual": null,
+      "description": "expectation resets when majority disappears",
+      "expected": null,
+      "id": "dvl05",
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        {
+          "a": 2,
+          "b": 1
+        }
+      ],
+      "description": "record trusted votes counts + available",
+      "expected": [
+        2,
+        {
+          "a": 2,
+          "b": 1
+        }
+      ],
+      "id": "trv01",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        {}
+      ],
+      "description": "untrusted validation ignored",
+      "expected": [
+        0,
+        {}
+      ],
+      "id": "trv02",
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        {}
+      ],
+      "description": "absent sfAmendments clears upvotes, still available",
+      "expected": [
+        1,
+        {}
+      ],
+      "id": "trv03",
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          1,
+          {
+            "a": 1
+          }
+        ],
+        [
+          0,
+          {}
+        ]
+      ],
+      "description": "votes expire strictly after 24h timeout",
+      "expected": [
+        [
+          1,
+          {
+            "a": 1
+          }
+        ],
+        [
+          0,
+          {}
+        ]
+      ],
+      "id": "trv04",
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        {
+          "a": 1
+        }
+      ],
+      "description": "trustChanged drops removed, adds empty, preserves kept",
+      "expected": [
+        1,
+        {
+          "a": 1
+        }
+      ],
+      "id": "trv05",
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        {
+          "amendments": [],
+          "majorities": [
+            [
+              "a",
+              777
+            ]
+          ]
+        },
+        false
+      ],
+      "description": "got-majority inserts majority entry with parent close time",
+      "expected": [
+        "tesSUCCESS",
+        {
+          "amendments": [],
+          "majorities": [
+            [
+              "a",
+              777
+            ]
+          ]
+        },
+        false
+      ],
+      "id": "chg01",
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        {
+          "amendments": [],
+          "majorities": null
+        },
+        false
+      ],
+      "description": "lost-majority removes entry, field absent when empty",
+      "expected": [
+        "tesSUCCESS",
+        {
+          "amendments": [],
+          "majorities": null
+        },
+        false
+      ],
+      "id": "chg02",
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        {
+          "amendments": [
+            "a"
+          ],
+          "majorities": [
+            [
+              "b",
+              600
+            ]
+          ]
+        },
+        false
+      ],
+      "description": "no flags enables: appends sfAmendments, drops its majority",
+      "expected": [
+        "tesSUCCESS",
+        {
+          "amendments": [
+            "a"
+          ],
+          "majorities": [
+            [
+              "b",
+              600
+            ]
+          ]
+        },
+        false
+      ],
+      "id": "chg03",
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        {
+          "amendments": [
+            "z"
+          ],
+          "majorities": null
+        },
+        true
+      ],
+      "description": "enable unsupported amendment flags blocked",
+      "expected": [
+        "tesSUCCESS",
+        {
+          "amendments": [
+            "z"
+          ],
+          "majorities": null
+        },
+        true
+      ],
+      "id": "chg04",
+      "pass": true
+    },
+    {
+      "actual": "tefALREADY",
+      "description": "already enabled -> tefALREADY before flag check",
+      "expected": "tefALREADY",
+      "id": "chg05",
+      "pass": true
+    },
+    {
+      "actual": "temINVALID_FLAG",
+      "description": "both majority flags -> temINVALID_FLAG",
+      "expected": "temINVALID_FLAG",
+      "id": "chg06",
+      "pass": true
+    },
+    {
+      "actual": "tefALREADY",
+      "description": "got-majority when majority already recorded -> tefALREADY",
+      "expected": "tefALREADY",
+      "id": "chg07",
+      "pass": true
+    },
+    {
+      "actual": "tefALREADY",
+      "description": "lost-majority with no recorded majority -> tefALREADY",
+      "expected": "tefALREADY",
+      "id": "chg08",
+      "pass": true
+    },
+    {
+      "actual": {
+        "amendments": [],
+        "majorities": [
+          [
+            "b",
+            600
+          ],
+          [
+            "a",
+            777
+          ]
+        ]
+      },
+      "description": "other majorities pass through on got-majority",
+      "expected": {
+        "amendments": [],
+        "majorities": [
+          [
+            "b",
+            600
+          ],
+          [
+            "a",
+            777
+          ]
+        ]
+      },
+      "id": "chg09",
+      "pass": true
+    },
+    {
+      "actual": [
+        "a",
+        "b"
+      ],
+      "description": "getEnabledAmendments reads sfAmendments",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "id": "led02",
+      "pass": true
+    },
+    {
+      "actual": {
+        "a": 500,
+        "b": 600
+      },
+      "description": "getMajorityAmendments maps id to close time",
+      "expected": {
+        "a": 500,
+        "b": 600
+      },
+      "id": "led03",
+      "pass": true
+    },
+    {
+      "actual": {},
+      "description": "getMajorityAmendments absent field empty",
+      "expected": {},
+      "id": "led04",
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          "abababababababababababababababababababababababababababababababab",
+          "SomeFeature"
+        ]
+      ],
+      "description": "config section line parses 64-hex id + name",
+      "expected": [
+        [
+          "abababababababababababababababababababababababababababababababab",
+          "SomeFeature"
+        ]
+      ],
+      "id": "cfg01",
+      "pass": true
+    },
+    {
+      "actual": "ValueError",
+      "description": "malformed config line rejected",
+      "expected": "ValueError",
+      "id": "cfg02",
+      "pass": true
+    }
+  ],
+  "total": 58
+}

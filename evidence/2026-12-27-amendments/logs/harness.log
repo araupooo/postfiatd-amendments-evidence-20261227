@@ -1,0 +1,61 @@
+amendment-voting synthetic harness (stdlib only; does not execute postfiatd)
+PASS thr01 pre-fix threshold 35 trusted
+PASS thr03 pre-fix threshold 0 clamps to 1
+PASS thr04 post-fix threshold 35
+PASS thr05 post-fix threshold 100
+PASS pas01 pre-fix equal threshold passes
+PASS pas03 post-fix equal threshold fails (strict >)
+PASS pas04 post-fix threshold+1 passes
+PASS pas05 post-fix single validator exception >=
+PASS pas07 post-fix 67/100 fails, 68 passes
+PASS vet01 veto up -> down true
+PASS vet02 veto already down false
+PASS vet03 veto obsolete false, unchanged
+PASS vet04 veto unknown false, creates down unsupported
+PASS vet05 unveto down -> up true
+PASS vet07 unveto unknown false, no entry
+PASS ena01 enable supported true, no unsupported flag
+PASS ena02 enable twice second false
+PASS ena03 enable unknown sets unsupportedEnabled
+PASS val01 validation lists supported up not enabled, sorted
+PASS val02 validation excludes already enabled
+PASS val04 vetoed supported excluded from validation
+PASS vot01 validator majority, no ledger majority, up -> tfGotMajority
+PASS vot02 got-majority suppressed when local vote down
+PASS vot03 ledger majority, validators below -> tfLostMajority
+PASS vot04 lost-majority even when local vote down
+PASS vot05 majority held full majorityTime -> enable action 0
+PASS vot06 majority held one second short -> no action
+PASS vot07 held but local vote down -> no enable
+PASS vot08 already enabled skipped entirely
+PASS vot09 holding majority waiting -> no action
+PASS vot11 lost-majority takes precedence over held-time enable
+PASS vot12 pre-fix threshold drives got-majority at 27/35
+PASS nvl01 same 256-block no update needed
+PASS nvl02 crossing 256 boundary needs update
+PASS nvl04 512->513 crossing
+PASS dvl01 unsupported majority sets firstUnsupportedExpected +2wk
+PASS dvl02 earliest unsupported majority wins
+PASS dvl04 enabled in validated ledger enables + majority entry skipped
+PASS dvl05 expectation resets when majority disappears
+PASS trv01 record trusted votes counts + available
+PASS trv02 untrusted validation ignored
+PASS trv03 absent sfAmendments clears upvotes, still available
+PASS trv04 votes expire strictly after 24h timeout
+PASS trv05 trustChanged drops removed, adds empty, preserves kept
+PASS chg01 got-majority inserts majority entry with parent close time
+PASS chg02 lost-majority removes entry, field absent when empty
+PASS chg03 no flags enables: appends sfAmendments, drops its majority
+PASS chg04 enable unsupported amendment flags blocked
+PASS chg05 already enabled -> tefALREADY before flag check
+PASS chg06 both majority flags -> temINVALID_FLAG
+PASS chg07 got-majority when majority already recorded -> tefALREADY
+PASS chg08 lost-majority with no recorded majority -> tefALREADY
+PASS chg09 other majorities pass through on got-majority
+PASS led02 getEnabledAmendments reads sfAmendments
+PASS led03 getMajorityAmendments maps id to close time
+PASS led04 getMajorityAmendments absent field empty
+PASS cfg01 config section line parses 64-hex id + name
+PASS cfg02 malformed config line rejected
+passed 58/58
+digest sha256 2607ce6d396bda56d8befff90e3cae509a83646909e9b447314362b37797a481
